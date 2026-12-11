@@ -1,4 +1,16 @@
 require 'mustermann/sinatra'
+require 'uri'
+
+module Padrino
+  # Ruby 3.4's DEFAULT_PARSER (RFC 3986) has no :UNSAFE regexp, so mustermann 1.x
+  # raises when url() escapes a non-ASCII param. Mustermann 3 fixes it but needs Sinatra 3.
+  module MustermannRfc2396Escape
+    def escape(char, parser: (defined?(URI::RFC2396_PARSER) ? URI::RFC2396_PARSER : URI::DEFAULT_PARSER), **options)
+      super(char, parser: parser, **options)
+    end
+  end
+  Mustermann::AST::Translator.prepend(MustermannRfc2396Escape)
+end
 
 module Padrino
   module PathRouter
