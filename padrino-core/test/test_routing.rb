@@ -96,6 +96,22 @@ describe "Routing" do
     assert_equal "/1234.json?baz=baz", @app.url_for(:index, :id => "1234", :format => "json", :baz => "baz")
   end
 
+  # Guards the MustermannRfc2396Escape patch: mustermann 1.x raised here on Ruby 3.4.
+  it 'should percent-encode non-ASCII params when generating urls' do
+    mock_app do
+      get(:show, :with => :name) {}
+    end
+    assert_equal "/show/caf%C3%A9", @app.url_for(:show, :name => "café")
+  end
+
+  # Guards MustermannStringifyParam: Integer params raised NoMethodError (=~) on Ruby 3.2+.
+  it 'should generate urls from integer params' do
+    mock_app do
+      get(:show, :with => :id) {}
+    end
+    assert_equal "/show/1", @app.url_for(:show, :id => 1)
+  end
+
   it 'should fail with unrecognized route exception when not found' do
     mock_app do
       get(:index){ "okey" }

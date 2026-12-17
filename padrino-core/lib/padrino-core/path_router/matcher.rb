@@ -10,6 +10,14 @@ module Padrino
     end
   end
   Mustermann::AST::Translator.prepend(MustermannRfc2396Escape)
+
+  # mustermann 1.x calls =~ on the raw param; Ruby 3.2 removed Object#=~, so url(:x, :id => 1) raised.
+  module MustermannStringifyParam
+    def escape(string, *args, **options)
+      super(string.to_s, *args, **options)
+    end
+  end
+  Mustermann::AST::Expander.prepend(MustermannStringifyParam)
 end
 
 module Padrino
