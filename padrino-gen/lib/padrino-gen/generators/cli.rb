@@ -1,3 +1,4 @@
+require 'padrino-core/cli/thor'
 require 'thor/group'
 
 module Padrino

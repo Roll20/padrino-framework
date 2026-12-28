@@ -1,7 +1,7 @@
 require File.expand_path('../../tasks', __FILE__)
 require 'rake'
 require 'rake/dsl_definition'
-require 'thor'
+require File.expand_path('../thor', __FILE__)
 require 'securerandom' unless defined?(SecureRandom)
 begin
   require 'padrino-gen'

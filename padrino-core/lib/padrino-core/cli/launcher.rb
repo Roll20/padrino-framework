@@ -1,4 +1,4 @@
-require 'thor'
+require 'padrino-core/cli/thor'
 
 module Padrino
   module Cli
